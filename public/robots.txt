@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.samuelorefuwa.org
+
+# Sitemaps
+Sitemap: https://www.samuelorefuwa.org/sitemap.xml

@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-base: #f5efe6;
+  --surface: #fcfcfc;
+  --surface-muted: #f5efe6;
+  --card: #fdfaf4;
+  --card-strong: #ffffff;
+  --text-strong: #1f1f1f;
+  --text-body: #4a4a4a;
+  --text-muted: #7a6b52;
+  --border-soft: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.15);
+  --accent: #b79b5b;
+  --accent-muted: #d9c9aa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-base: #0f0f0f;
+    --surface: #151515;
+    --surface-muted: #0f0f0f;
+    --card: #1f1f1f;
+    --card-strong: #1d1d1d;
+    --text-strong: #f4ebdb;
+    --text-body: #e0d5c2;
+    --text-muted: #c9b287;
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --accent: #d9b46a;
+    --accent-muted: #a1864d;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-body);
+  font-family: var(--font-body, inherit);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)];
+}
+
+button {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)];
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only fixed left-4 top-4 z-50 rounded-full bg-[var(--accent)] px-4 py-2 font-semibold text-white shadow-lg transition;
+}
+
+.bg-surface {
+  background-color: var(--surface) !important;
+}
+
+.bg-surface-muted {
+  background-color: var(--surface-muted) !important;
+}
+
+.bg-card {
+  background-color: var(--card) !important;
+}
+
+.bg-card-strong {
+  background-color: var(--card-strong) !important;
+}
+
+.text-strong {
+  color: var(--text-strong) !important;
+}
+
+.text-body {
+  color: var(--text-body) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.border-soft {
+  border-color: var(--border-soft) !important;
+}
+
+.border-strong {
+  border-color: var(--border-strong) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent) !important;
+  color: #fff !important;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.marquee-track {
+  animation: marquee 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
