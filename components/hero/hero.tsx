@@ -7,8 +7,14 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden rounded-[32px] border border-soft bg-surface px-6 py-16 shadow-[0_40px_80px_rgba(0,0,0,0.08)] sm:px-10 lg:px-16">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -left-10 top-0 h-64 w-64 rounded-full bg-[#b79b5b]/30 blur-3xl" />
-        <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-[#f5efe6] blur-3xl" />
+        <div
+          className="absolute -left-10 top-0 h-64 w-64 rounded-full blur-3xl"
+          style={{ background: "var(--hero-glow-b)" }}
+        />
+        <div
+          className="absolute bottom-0 right-0 h-72 w-72 rounded-full blur-3xl"
+          style={{ background: "var(--hero-glow-a)" }}
+        />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.7),_transparent_60%)]" />
       </div>
       <div className="relative grid gap-12 lg:grid-cols-[1.1fr,0.9fr]">
@@ -41,7 +47,7 @@ export function Hero() {
             ))}
           </div>
         </div>
-        <div className="rounded-[28px] border border-soft bg-card-strong bg-opacity-80 p-6 backdrop-blur">
+        <div className="rounded-[28px] border border-soft bg-card-strong p-6 backdrop-blur">
           <p className="text-xs uppercase tracking-[0.3em] text-accent">Weekly rhythm</p>
           <p className="mt-2 text-xl font-semibold text-strong">
             Sundays 10:00 AM ET • Hybrid

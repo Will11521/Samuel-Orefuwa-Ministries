@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/layout/site-nav";
 import { Footer } from "@/components/layout/footer";
 import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { Suspense } from "react";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({
@@ -48,17 +49,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-[#f5efe6]">
-      <body className={`${inter.variable} ${playfair.variable} min-h-screen bg-[#f5efe6] text-[#222222]`}>
-        <SkipToContent />
-        <Suspense fallback={null}>
-          <PageViewTracker />
-        </Suspense>
-        <SiteNav />
-        <main id="main" className="mx-auto max-w-6xl px-4 pb-16 pt-10">
-          {children}
-        </main>
-        <Footer />
+    <html lang="en" className="bg-[var(--bg-base)]">
+      <body className={`${inter.variable} ${playfair.variable} min-h-screen bg-[var(--bg-base)] text-body`}>
+        <ThemeProvider>
+          <SkipToContent />
+          <Suspense fallback={null}>
+            <PageViewTracker />
+          </Suspense>
+          <SiteNav />
+          <main id="main" className="mx-auto max-w-6xl px-4 pb-16 pt-10">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

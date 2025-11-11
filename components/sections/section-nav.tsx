@@ -11,7 +11,7 @@ export function SectionNav() {
   // Sticky mini-nav aligned with premium UX.
   return (
     <nav
-      className="z-20 mt-6 flex gap-2 overflow-x-auto rounded-2xl border border-soft bg-card-strong bg-opacity-90 px-3 py-3 shadow-lg backdrop-blur md:sticky md:top-24"
+      className="z-20 mt-6 flex gap-2 overflow-x-auto rounded-2xl border border-soft bg-card-strong px-3 py-3 shadow-lg backdrop-blur md:sticky md:top-24"
       aria-label="Section navigation"
     >
       {sections.map((section) => (

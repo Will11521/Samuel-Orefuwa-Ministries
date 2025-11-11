@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { navLinks } from "@/lib/navigation";
 import { buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 
 type MobileNavProps = {
@@ -41,6 +42,9 @@ export function MobileNav({ primaryCta }: MobileNavProps) {
               </Link>
             ))}
           </nav>
+          <div className="mt-4">
+            <ThemeToggle />
+          </div>
           <Link
             href={primaryCta.href}
             className={cn(buttonVariants({ variant: "primary" }), "mt-6 w-full justify-center")}

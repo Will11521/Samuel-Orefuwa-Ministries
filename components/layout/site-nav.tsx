@@ -4,6 +4,7 @@ import { navLinks } from "@/lib/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { MobileNav } from "./mobile-nav";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function SiteNav() {
   // Updated nav styling for the premium Canadian layout.
@@ -20,7 +21,8 @@ export function SiteNav() {
             </Link>
           ))}
         </nav>
-        <div className="hidden md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           <Link
             href={siteConfig.heroCtas.primary.href}
             className={cn(buttonVariants({ variant: "primary", size: "sm" }), "text-xs")}

@@ -29,15 +29,12 @@ export function SectionHeading({
       )}
     >
       <div className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.4em] text-[#b79b5b]">{eyebrow}</p>
-        <h2 className="text-3xl font-semibold text-[#1f1f1f]">{title}</h2>
-        {description ? <p className="text-[#4a4a4a]">{description}</p> : null}
+        <p className="text-sm uppercase tracking-[0.4em] text-accent">{eyebrow}</p>
+        <h2 className="text-3xl font-semibold text-strong">{title}</h2>
+        {description ? <p className="text-body">{description}</p> : null}
       </div>
       {ctaHref && ctaLabel ? (
-        <Link
-          href={ctaHref}
-          className="text-sm font-semibold text-[#b79b5b] hover:text-[#9d8345]"
-        >
+        <Link href={ctaHref} className="text-sm font-semibold text-accent hover:opacity-80">
           {ctaLabel}
         </Link>
       ) : null}
